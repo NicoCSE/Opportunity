@@ -1,6 +1,7 @@
 ﻿using GeoTab.FleetManagement.Platform.u20241d428.Fleet.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 using GeoTab.FleetManagement.Platform.u20241d428.Shared.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 using GeoTab.FleetManagement.Platform.u20241d428.Shared.Infrastructure.Persistence.EntityFrameworkCore.Interceptors;
+using GeoTab.FleetManagement.Platform.u20241d428.Telemetry.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 using Microsoft.EntityFrameworkCore;
 
 namespace GeoTab.FleetManagement.Platform.u20241d428.Shared.Infrastructure.Persistence.EntityFrameworkCore.Configuration;
@@ -36,5 +37,6 @@ public class AppDbContext(DbContextOptions options) : DbContext(options)
         // General Naming Convention for the database objects
         builder.UseSnakeCaseNamingConvention();
         builder.ApplyFleetConfiguration();
+        builder.ApplyTelemetryConfiguration();
     }
 }
