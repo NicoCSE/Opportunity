@@ -7,6 +7,7 @@ using GeoTab.FleetManagement.Platform.u20241d428.Fleet.Domain.Repositories;
 using GeoTab.FleetManagement.Platform.u20241d428.Fleet.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
 using GeoTab.FleetManagement.Platform.u20241d428.Fleet.Interfaces.ACL;
 using GeoTab.FleetManagement.Platform.u20241d428.Fleet.Interfaces.ACL.Services;
+using GeoTab.FleetManagement.Platform.u20241d428.Shared.Application.Internal.EventHandlers;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using GeoTab.FleetManagement.Platform.u20241d428.Shared.Domain.Repositories;
@@ -15,6 +16,13 @@ using GeoTab.FleetManagement.Platform.u20241d428.Shared.Infrastructure.Persisten
 using GeoTab.FleetManagement.Platform.u20241d428.Shared.Infrastructure.Persistence.EntityFrameworkCore.Interceptors;
 using GeoTab.FleetManagement.Platform.u20241d428.Shared.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
 using GeoTab.FleetManagement.Platform.u20241d428.Shared.Infrastructure.Pipeline.Middleware.Extensions;
+using GeoTab.FleetManagement.Platform.u20241d428.Telemetry.Application.CommandServices;
+using GeoTab.FleetManagement.Platform.u20241d428.Telemetry.Application.Internal.CommandServices;
+using GeoTab.FleetManagement.Platform.u20241d428.Telemetry.Application.Internal.EventHandlers;
+using GeoTab.FleetManagement.Platform.u20241d428.Telemetry.Application.Internal.OutboundServices.ACL;
+using GeoTab.FleetManagement.Platform.u20241d428.Telemetry.Domain.Model.Events;
+using GeoTab.FleetManagement.Platform.u20241d428.Telemetry.Domain.Repositories;
+using GeoTab.FleetManagement.Platform.u20241d428.Telemetry.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -80,7 +88,11 @@ builder.Services.AddScoped<IVehicleQueryService, VehicleQueryService>();
 //This is for the ACL Facade in Fleet (not obligatory for first bounded context execution)
 builder.Services.AddScoped<IFleetContextFacade, FleetContextFacade>();
 
-// Fleet Bounded Context DI
+// Telemetry Bounded Context DI
+builder.Services.AddScoped<ITelemetryReportRepository, TelemetryReportRepository>();
+builder.Services.AddScoped<ExternalFleetService>();
+builder.Services.AddScoped<ITelemetryReportCommandService, TelemetryReportCommandService>();
+builder.Services.AddScoped<IEventHandler<TelemetryReportCreatedEvent>, TelemetryReportCreatedEventHandler>();
 
 var app = builder.Build();
 
