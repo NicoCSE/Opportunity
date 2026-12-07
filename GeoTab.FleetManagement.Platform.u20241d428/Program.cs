@@ -5,6 +5,8 @@ using GeoTab.FleetManagement.Platform.u20241d428.Fleet.Domain.Model.Aggregates;
 using GeoTab.FleetManagement.Platform.u20241d428.Fleet.Domain.Model.ValueObjects;
 using GeoTab.FleetManagement.Platform.u20241d428.Fleet.Domain.Repositories;
 using GeoTab.FleetManagement.Platform.u20241d428.Fleet.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
+using GeoTab.FleetManagement.Platform.u20241d428.Fleet.Interfaces.ACL;
+using GeoTab.FleetManagement.Platform.u20241d428.Fleet.Interfaces.ACL.Services;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using GeoTab.FleetManagement.Platform.u20241d428.Shared.Domain.Repositories;
@@ -74,6 +76,11 @@ builder.Services.AddDbContext<AppDbContext>((sp, options) =>
 // Fleet Bounded Context DI
 builder.Services.AddScoped<IVehicleRepository, VehicleRepository>();
 builder.Services.AddScoped<IVehicleQueryService, VehicleQueryService>();
+
+//This is for the ACL Facade in Fleet (not obligatory for first bounded context execution)
+builder.Services.AddScoped<IFleetContextFacade, FleetContextFacade>();
+
+// Fleet Bounded Context DI
 
 var app = builder.Build();
 
